@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- النسخ الاحتياطي التلقائي (Android 11 وما قبله): الإعدادات والتقدم والألعاب وحالة الشراء -->
+<full-backup-content>
+    <include domain="file" path="datastore/" />
+    <include domain="sharedpref" path="." />
+</full-backup-content>
