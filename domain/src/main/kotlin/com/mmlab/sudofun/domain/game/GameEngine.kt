@@ -140,7 +140,15 @@ object GameEngine {
     /** يكشف التلميح (يُحسب تلميحًا واحدًا). */
     fun revealHint(s: GameState, hint: HintResult): MoveResult { // الكشف
         if (!canHint(s)) return MoveResult(s, MoveEvent.NONE) // نفد
-        val counted = s.copy(hintsUsed = s.hintsUsed + 1) // العد
+        return applyHint(consumeHint(s), hint) // العد ثم التطبيق
+    }
+
+    /** يحسب تلميحًا واحدًا عند فتحه (الشرح نفسه مساعدة، فيُحسب قبل الكشف). */
+    fun consumeHint(s: GameState): GameState = if (canHint(s)) s.copy(hintsUsed = s.hintsUsed + 1) else s // العد
+
+    /** يطبّق تلميحًا محسوبًا مسبقًا (بلا عدّ إضافي). */
+    fun applyHint(counted: GameState, hint: HintResult): MoveResult { // التطبيق
+        if (counted.status != Status.PLAYING) return MoveResult(counted, MoveEvent.NONE) // انتهت الجولة
         return when (hint) { // حسب النوع
             is HintResult.WrongCell -> MoveResult(erase(counted, hint.cell), MoveEvent.NONE) // محو الخطأ
             is HintResult.Reveal -> placeCorrect(counted, hint.cell, hint.digit) // وضع

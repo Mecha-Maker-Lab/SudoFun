@@ -93,7 +93,7 @@ object Geometry {
         if (p > 0.5f) { // الترس والرقم في النصف الثاني
             val k = (p - 0.5f) / 0.5f // تقدم المرحلة
             drawGear(Offset(x0 + cell * 1.5f, y0 + cell * 1.5f), cell * 0.40f * k, 10, accent, ink, gearRotation, stroke = st * 0.6f) // الترس في الخلية الوسطى
-            drawNine(Rect(Offset(x0 + cell * 0.22f, y0 + cell * 0.14f), Size(cell * 0.56f, cell * 0.72f)), st * 1.25f, accent.copy(alpha = k)) // الرقم العريض في الخلية الأولى
+            drawNine(Rect(Offset(x0 + cell * 2.22f, y0 + cell * 0.14f), Size(cell * 0.56f, cell * 0.72f)), st * 1.25f, accent.copy(alpha = k)) // الرقم العريض في الخلية العليا اليمنى (بعيدًا عن برغي MMLab)
         }
     }
 }
