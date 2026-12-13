@@ -1,0 +1,4 @@
+# ضع هذا الملف في جذر موقع المطوّر المسجّل في Google Play (مثال: https://example.com/app-ads.txt)
+# Put this file at the root of the developer website listed in Google Play.
+# استبدل pub-XXXXXXXXXXXXXXXX بمعرّف ناشر AdMob الخاص بك / Replace with your AdMob publisher ID.
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
