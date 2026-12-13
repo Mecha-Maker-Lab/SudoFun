@@ -1,0 +1,42 @@
+# التكامل المستمر: مع كل دفع نبني نسخة التطوير ونشغّل اختبارات الوحدة وLint.
+# لا توقيع ولا أسرار هنا إطلاقًا (التوقيع محلي فقط من ملف .env).
+name: Android CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # جلب الشيفرة
+      - uses: actions/checkout@v4
+      # JDK 21
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      # تخزين Gradle مؤقتًا
+      - uses: gradle/actions/setup-gradle@v4
+      # بناء نسخة التطوير
+      - name: Build debug
+        run: ./gradlew :app:assembleDebug --stacktrace
+      # اختبارات الوحدة (المجال والبيانات ونظام التصميم واللقطات مع فحص الوصول) وتغطية المجال (80% حد أدنى)
+      - name: Unit tests
+        run: ./gradlew :domain:test :domain:koverVerify :data:testDebugUnitTest :designsystem:testDebugUnitTest :app:testDebugUnitTest --stacktrace
+      # Lint بلا أخطاء
+      - name: Lint
+        run: ./gradlew :app:lintDebug --stacktrace
+      # رفع التقارير واللقطات
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            **/build/reports/**
+            app/build/outputs/roborazzi/**
