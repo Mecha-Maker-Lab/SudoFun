@@ -15,6 +15,8 @@ import androidx.compose.runtime.Composable // دالة واجهة
 import androidx.compose.runtime.CompositionLocalProvider // توفير قيمة
 import androidx.compose.ui.Alignment // المحاذاة
 import androidx.compose.ui.Modifier // المعدِّل
+import androidx.compose.material3.MaterialTheme // السمة
+import androidx.compose.foundation.layout.wrapContentSize // حجم المحتوى
 import androidx.compose.ui.draw.drawWithContent // رسم فوق المحتوى
 import androidx.compose.ui.geometry.Offset // نقطة
 import androidx.compose.ui.graphics.Color // لون
@@ -142,7 +144,7 @@ private fun Cell(i: Int, r: Int, col: Int, m: BoardModel, cellDp: androidx.compo
     val label = parts.joinToString(", ") // الوصف الكامل
     Box(Modifier.size(cellDp).background(bg).then(if (isSel) Modifier.drawWithContent { drawContent(); drawRect(c.accent, style = androidx.compose.ui.graphics.drawscope.Stroke(2.5.dp.toPx())) } else Modifier) // الخلفية وإطار التحديد (شكل لا لون فقط)
         .then(if (enabled) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).semantics(mergeDescendants = true) { contentDescription = label; selected = isSel }.testTag(CELL_TAG), contentAlignment = Alignment.Center) { // النقر (فقط في اللوحة التفاعلية) والدلالات
-        if (cageSum > 0) Text(cageSum.toString(), fontSize = sumSp, color = c.ink, fontWeight = FontWeight.Medium, modifier = Modifier.align(Alignment.TopStart).padding(start = 2.dp)) // مجموع القفص
+        if (cageSum > 0) Text(cageSum.toString(), style = tightText(sumSp), color = c.ink, fontWeight = FontWeight.Medium, softWrap = false, modifier = Modifier.align(Alignment.TopStart).padding(start = 3.dp, top = 3.dp)) // مجموع القفص
         if (v != 0) { // رقم أو صورة
             val color = when { wrong || conflict -> c.error; given -> c.ink; else -> c.accent } // اللون
             if (m.pictures) KidsSymbol(v, Modifier.fillMaxSize().padding(cellDp * 0.12f)) // صورة
@@ -162,9 +164,17 @@ private fun Notes(mask: Int, g: Grid, sp: androidx.compose.ui.unit.TextUnit, pic
             for (cc in 0 until cols) { // الأعمدة
                 val d = r * cols + cc + 1 // الرقم
                 Box(Modifier.weight(1f).fillMaxSize(), contentAlignment = Alignment.Center) { // الخانة
-                    if (d <= g.size && Bits.has(mask, d)) { if (pictures) KidsSymbol(d, Modifier.fillMaxSize().padding(2.dp)) else Text(d.toString(), fontSize = sp, color = c.inkMuted) } // الملاحظة
+                    if (d <= g.size && Bits.has(mask, d)) { if (pictures) KidsSymbol(d, Modifier.fillMaxSize().padding(2.dp)) else Text(d.toString(), style = tightText(sp), color = c.inkMuted, softWrap = false, modifier = Modifier.wrapContentSize(unbounded = true)) } // الملاحظة (سطر ضيق حتى لا يُقص الرقم)
                 }
             }
         }
     }
 }
+
+/** نص صغير بسطر بارتفاع الخط نفسه: خط Plex العربي له ارتفاع سطر كبير يقص الأرقام الصغيرة داخل الخلايا. */
+@Composable
+private fun tightText(size: androidx.compose.ui.unit.TextUnit) = MaterialTheme.typography.bodySmall.copy( // نمط السمة (خط Plex) بسطر ضيق
+    fontSize = size, lineHeight = size, // السطر بقدر الخط
+    platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false), // بلا حشو
+    lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.Both), // توسيط
+)
