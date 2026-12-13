@@ -1,0 +1,14 @@
+HSPLcom/mmlab/sudofun/SudoFunApp;->**(**)**
+HSPLcom/mmlab/sudofun/MainActivity;->**(**)**
+Lcom/mmlab/sudofun/SudoFunApp;
+Lcom/mmlab/sudofun/MainActivity;
+HSPLcom/mmlab/sudofun/core/**;->**(**)**
+HSPLcom/mmlab/sudofun/ui/**;->**(**)**
+HSPLcom/mmlab/sudofun/ui/game/**;->**(**)**
+HSPLcom/mmlab/sudofun/designsystem/**;->**(**)**
+HSPLcom/mmlab/sudofun/data/**;->**(**)**
+HSPLcom/mmlab/sudofun/domain/**;->**(**)**
+Lcom/mmlab/sudofun/ui/**;
+Lcom/mmlab/sudofun/designsystem/**;
+Lcom/mmlab/sudofun/domain/**;
+Lcom/mmlab/sudofun/data/**;
