@@ -41,3 +41,11 @@ tasks.register<JavaExec>("bench") {
     classpath = sourceSets["main"].runtimeClasspath // مسار الصفوف
     mainClass.set("com.mmlab.sudofun.domain.tools.BenchKt") // الدالة
 }
+// إكمال الدروس الناقصة من ألغاز الأرشيف (وقت التطوير فقط)
+tasks.register<JavaExec>("completeLessons") {
+    group = "sudofun" // مجموعة المهام
+    classpath = sourceSets["main"].runtimeClasspath // مسار الصفوف
+    mainClass.set("com.mmlab.sudofun.domain.tools.LessonToolKt") // الدالة
+    args(rootProject.file("data/src/main/assets").absolutePath) // مجلد الأصول
+    maxHeapSize = "2g" // ذاكرة كافية
+}
