@@ -1,0 +1,40 @@
+SudoFun is a calm puzzle game that teaches you as you play. Every puzzle has exactly one solution, and it is rated by the technique needed to solve it, not by how many cells are empty.
+
+◆ Modes for every age
+• Classic 9×9 with six levels: Easy, Medium, Hard, Expert, Master, Extreme.
+• Kids: 4×4 and 6×6 boards with big buttons, and colorful pictures instead of numbers if you like.
+• Diagonal X: both diagonals also hold 1 to 9.
+• Killer: dashed cages with known sums instead of given numbers.
+• Endless puzzles, plus an archive of 600 verified puzzles that tracks your progress.
+
+◆ Daily challenge
+• A new puzzle every day, the same for every player.
+• A monthly calendar with Gregorian and Hijri dates, a trophy for every month you complete, and a trophy cabinet.
+
+◆ Hints that teach
+• A hint never just gives the answer: it highlights the area first, then explains the technique, then places the number.
+• Interactive lessons on solving techniques, from Hidden Single to X-Wing and Swordfish.
+• A How to Play screen where the robot explains the rules, plus short picture rules for kids.
+
+◆ Comfortable tools
+• Manual and automatic notes. A note clears itself when you place that number in a related cell.
+• Unlimited undo and redo, an eraser, same-number highlighting, and a remaining count for every number.
+• Number-first input if you prefer picking a number and then tapping cells, plus full keyboard support.
+• A 3-mistake limit and instant error check, each of which you can turn off. The timer can be hidden.
+• Autosave after every move, and auto-pause when you leave.
+
+◆ Four free themes
+Traditional, Japanese, Chinese, and Arabic. Each theme has its own patterns, board frame, sound accent, and the tool the robot holds. Every theme works in light and dark mode.
+
+◆ Stats and badges
+Best time and best score for every level and mode, your daily streak, and badges you earn on your device.
+
+◆ For everyone
+• Full Arabic right-to-left interface, with English available.
+• TalkBack screen reader support, tested color contrast, and large touch targets.
+• Sounds and haptics, each with its own switch.
+
+◆ Your privacy
+No account and no sign-in. All your data stays on your device. Ads are non-personalized and family-friendly, and they never appear over the board. You can remove ads with a one-time purchase.
+
+By Mecha Maker Lab.
