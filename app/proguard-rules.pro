@@ -19,3 +19,6 @@
 }
 -keep,includedescriptorclasses class com.mmlab.sudofun.**$$serializer { *; }
 
+
+# قاعدة WorkManager (تجلبه مكتبة الإعلانات) تنشئ WorkDatabase_Impl بالانعكاس؛ قاعدة Room 2.2.5 القديمة لا تحفظ المُنشئ فينهار التطبيق عند الإقلاع
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
